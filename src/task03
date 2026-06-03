@@ -1,0 +1,69 @@
+import java.util.HashMap;
+import java.util.TreeSet;
+
+class CourseEnrollmentSystem {
+
+    private HashMap<String, TreeSet<String>> courses = new HashMap<>();
+
+    // Add student to a course
+    public void addStudentToCourse(String course, String student) {
+        courses.putIfAbsent(course, new TreeSet<>());
+        courses.get(course).add(student);
+
+        System.out.println(student + " enrolled in " + course);
+    }
+
+    // Remove student from a course
+    public void removeStudentFromCourse(String course, String student) {
+        if (courses.containsKey(course) &&
+                courses.get(course).remove(student)) {
+
+            System.out.println(student + " removed from " + course);
+        } else {
+            System.out.println("Student not found in course.");
+        }
+    }
+
+    // Display all students in a course
+    public void displayStudents(String course) {
+        if (!courses.containsKey(course) ||
+                courses.get(course).isEmpty()) {
+
+            System.out.println("No students enrolled in " + course);
+            return;
+        }
+
+        System.out.println("\nStudents enrolled in " + course + ":");
+        for (String student : courses.get(course)) {
+            System.out.println(student);
+        }
+    }
+
+    // Check enrollment
+    public boolean isStudentEnrolled(String course, String student) {
+        return courses.containsKey(course) &&
+                courses.get(course).contains(student);
+    }
+}
+
+public class task03{
+
+    public static void main(String[] args) {
+
+        CourseEnrollmentSystem system = new CourseEnrollmentSystem();
+
+        system.addStudentToCourse("Java", "Ali");
+        system.addStudentToCourse("Java", "Ahmed");
+        system.addStudentToCourse("Java", "Bilal");
+        system.addStudentToCourse("Python", "Zain");
+
+        system.displayStudents("Java");
+
+        System.out.println("\nIs Ali enrolled in Java? "
+                + system.isStudentEnrolled("Java", "Ali"));
+
+        system.removeStudentFromCourse("Java", "Bilal");
+
+        system.displayStudents("Java");
+    }
+}
